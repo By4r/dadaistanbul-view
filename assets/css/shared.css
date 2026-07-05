@@ -1,0 +1,614 @@
+/* ============================================================
+   Dada İstanbul — Shared Shell + Base Component Styles
+   Header, footer, buttons, eyebrow tag, section rhythm, reveal.
+   Sadece var(--…) — hardcoded değer YASAK. Kaynak: tokens.css.
+   ============================================================ */
+
+/* ---------- Reset (minimal) ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  letter-spacing: var(--track-display);
+  line-height: var(--lh-heading);
+}
+
+p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  top: -48px;
+  left: var(--sp-4);
+  z-index: 200;
+  background: var(--ink);
+  color: var(--paper-on-ink);
+  padding: var(--sp-3) var(--sp-5);
+  border-radius: var(--radius-s);
+  transition: top var(--dur-base) var(--ease);
+}
+
+.skip-link:focus-visible {
+  top: var(--sp-4);
+}
+
+/* ---------- Focus ---------- */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-s);
+}
+
+/* ---------- Layout helpers ---------- */
+.wrap {
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--sec-pad);
+}
+
+.section--dark {
+  background: var(--bg-band-dark);
+  color: var(--paper-on-ink);
+}
+
+.section--light {
+  background: var(--bg-band-light);
+}
+
+.section-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-8);
+  max-width: 46ch;
+}
+
+.section-head--wide {
+  max-width: 62ch;
+}
+
+.section-head__title {
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+}
+
+.section-head__lead {
+  font-size: var(--fs-lead);
+  color: var(--muted);
+  max-width: 60ch;
+}
+
+.section--dark .section-head__lead {
+  color: var(--muted-on-ink);
+}
+
+/* ---------- Eyebrow (imza deseni: kesik köşe işareti) ---------- */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-eyebrow);
+  font-weight: var(--fw-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--track-eyebrow);
+  color: var(--muted);
+}
+
+.section--dark .eyebrow {
+  color: var(--muted-on-ink);
+}
+
+.eyebrow__mark {
+  width: 10px;
+  height: 10px;
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 30% 100%);
+  flex: none;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  padding: var(--sp-4) var(--sp-6);
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  min-height: 44px;
+  transition: transform var(--dur-base) var(--ease),
+    background-color var(--dur-base) var(--ease),
+    border-color var(--dur-base) var(--ease),
+    color var(--dur-base) var(--ease);
+  white-space: nowrap;
+}
+
+.btn--accent {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.btn--accent:hover {
+  background: var(--ink);
+  color: var(--paper-on-ink);
+  transform: translateY(-2px);
+}
+
+.section--dark .btn--accent:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.btn--ghost-on-dark {
+  background: transparent;
+  color: var(--paper-on-ink);
+  border-color: var(--line-on-ink);
+}
+
+.btn--ghost-on-dark:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.btn--ghost:hover {
+  border-color: var(--ink);
+  transform: translateY(-2px);
+}
+
+.btn--small {
+  padding: var(--sp-3) var(--sp-5);
+}
+
+.btn--text {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: var(--sp-1);
+  transition: border-color var(--dur-base) var(--ease), color var(--dur-base) var(--ease), gap var(--dur-base) var(--ease);
+}
+
+.btn--text:hover {
+  border-color: var(--accent);
+  gap: var(--sp-3);
+}
+
+.section--dark .btn--text {
+  color: var(--paper-on-ink);
+  border-color: var(--line-on-ink);
+}
+
+/* ---------- Header ---------- */
+/* NOT: backdrop-filter kasten .site-header'ın kendisinde DEĞİL, ::before katmanında.
+   Element üzerinde filter/backdrop-filter, position:fixed alt elemanlar (mobil nav
+   paneli) için containing block yaratır ve inset değerlerini viewport yerine header
+   kutusuna göre çözer — bu yüzden blur ayrı bir katmana taşındı. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--line);
+  transition: box-shadow var(--dur-base) var(--ease);
+}
+
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.site-header.is-scrolled {
+  box-shadow: var(--sh-1);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-5);
+  padding-block: var(--sp-4);
+}
+
+.site-logo {
+  flex: none;
+  display: block;
+}
+
+.site-logo img {
+  height: 34px;
+  width: auto;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+}
+
+.site-nav__list {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-7);
+}
+
+.site-nav__list a {
+  position: relative;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  padding-block: var(--sp-2);
+}
+
+.site-nav__list a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: -2px;
+  height: 2px;
+  background: var(--accent);
+  transition: right var(--dur-base) var(--ease);
+}
+
+.site-nav__list a:hover::after,
+.site-nav__list a[aria-current="page"]::after {
+  right: 0;
+}
+
+.site-nav__list a[aria-current="page"] {
+  color: var(--ink);
+}
+
+.nav-toggle {
+  display: none;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-toggle__box {
+  position: relative;
+  width: 22px;
+  height: 16px;
+}
+
+.nav-toggle__box span,
+.nav-toggle__box::before,
+.nav-toggle__box::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--ink);
+  transition: transform var(--dur-base) var(--ease), opacity var(--dur-base) var(--ease), top var(--dur-base) var(--ease);
+}
+
+.nav-toggle__box::before {
+  top: 0;
+}
+
+.nav-toggle__box span {
+  top: 7px;
+}
+
+.nav-toggle__box::after {
+  top: 14px;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__box::before {
+  top: 7px;
+  transform: rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__box span {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__box::after {
+  top: 7px;
+  transform: rotate(-45deg);
+}
+
+@media (max-width: 1024px) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .site-nav__list {
+    position: fixed;
+    inset: 72px 0 0 0;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 0;
+    background: var(--paper);
+    padding: var(--sp-6) var(--gutter);
+    transform: translateY(-8px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity var(--dur-base) var(--ease), transform var(--dur-base) var(--ease), visibility var(--dur-base);
+  }
+
+  .site-nav__list[data-open="true"] {
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .site-nav__list li {
+    width: 100%;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .site-nav__list a {
+    display: block;
+    padding-block: var(--sp-5);
+    font-size: var(--fs-lead);
+  }
+
+  .site-header__cta {
+    display: none;
+  }
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--ink);
+  color: var(--paper-on-ink);
+  padding-block: var(--sec-pad) var(--sp-7);
+}
+
+.site-footer__top {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: var(--sp-8);
+  padding-bottom: var(--sp-8);
+  border-bottom: 1px solid var(--line-on-ink);
+}
+
+.site-footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+  max-width: 34ch;
+}
+
+.site-footer__brand img {
+  height: 32px;
+  width: auto;
+}
+
+.site-footer__tagline {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  letter-spacing: var(--track-display);
+  color: var(--paper-on-ink);
+}
+
+.site-footer__heading {
+  font-size: var(--fs-eyebrow);
+  text-transform: uppercase;
+  letter-spacing: var(--track-eyebrow);
+  color: var(--muted-on-ink);
+  margin-bottom: var(--sp-5);
+}
+
+.site-footer__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.site-footer__list a,
+.site-footer__list address {
+  font-style: normal;
+  font-size: var(--fs-small);
+  color: var(--paper-on-ink);
+  transition: color var(--dur-base) var(--ease);
+}
+
+.site-footer__list a:hover {
+  color: var(--accent);
+}
+
+.site-footer__social {
+  display: flex;
+  gap: var(--sp-4);
+  margin-top: var(--sp-2);
+}
+
+.site-footer__social a {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line-on-ink);
+  border-radius: var(--radius-pill);
+  transition: border-color var(--dur-base) var(--ease), color var(--dur-base) var(--ease), transform var(--dur-base) var(--ease);
+}
+
+.site-footer__social a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.site-footer__social svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.site-footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-5);
+  padding-top: var(--sp-6);
+  flex-wrap: wrap;
+}
+
+.site-footer__legal {
+  display: flex;
+  gap: var(--sp-6);
+}
+
+.site-footer__legal a {
+  font-size: var(--fs-small);
+  color: var(--muted-on-ink);
+  transition: color var(--dur-base) var(--ease);
+}
+
+.site-footer__legal a:hover {
+  color: var(--paper-on-ink);
+}
+
+.site-footer__copy {
+  font-size: var(--fs-small);
+  color: var(--muted-on-ink);
+}
+
+@media (max-width: 1024px) {
+  .site-footer__top {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .site-footer__brand {
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-footer__top {
+    grid-template-columns: 1fr;
+    gap: var(--sp-7);
+  }
+
+  .site-footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ---------- Utilities ---------- */
+.text-accent {
+  color: var(--accent);
+}
+
+/* ---------- Scroll reveal ---------- */
+/* .js sınıfı <head>'te satır-içi script ile senkron eklenir (bkz. index.html).
+   JS hiç çalışmazsa bu kural hiç eşleşmez ve içerik varsayılan olarak görünür kalır
+   — no-JS fallback. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease);
+}
+
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .btn,
+  .site-nav__list a::after,
+  .site-footer__social a {
+    transition: none;
+  }
+}
