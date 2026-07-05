@@ -1,0 +1,11 @@
+# CC çalışma dosyaları — asla commit'e girmez
+tasks/
+docs/screenshots/
+
+# macOS
+.DS_Store
+
+# geçici
+scratch/
+scratchpad/
+*.tmp
